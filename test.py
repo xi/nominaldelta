@@ -417,6 +417,22 @@ class DiffTests(unittest.TestCase):
             NominalDelta(days=989, seconds=75287),
         )
 
+    def test_diff_no_allow_months_reversed(self):
+        self.assertEqual(
+            NominalDelta.diff(
+                date(1970, 2, 15), date(1970, 1, 15), allow_months=False
+            ),
+            NominalDelta(days=-31),
+        )
+        self.assertEqual(
+            NominalDelta.diff(
+                datetime(2003, 9, 17, 20, 54, 47),
+                datetime(2001, 1, 1),
+                allow_months=False,
+            ),
+            NominalDelta(days=-989, seconds=-75287),
+        )
+
     def test_inheritance(self):
         class ChildClass(NominalDelta):
             pass
