@@ -135,7 +135,7 @@ class NominalDelta:
     def diff(cls: type[Self], a: Date, b: Date, *, allow_months: bool = True) -> Self:
         if isinstance(a, date) and isinstance(b, date):
             if a > b:
-                return -cls.diff(b, a)
+                return -cls.diff(b, a, allow_months=allow_months)
             delta = cls()
             if allow_months:
                 delta += binary_search(a, b, cls(months=1))
