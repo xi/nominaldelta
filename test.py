@@ -337,6 +337,16 @@ class DiffTests(unittest.TestCase):
             NominalDelta(days=1),
         )
 
+    def test_diff_date_max(self):
+        self.assertEqual(
+            NominalDelta.diff(date(2024, 1, 31), date.max),
+            NominalDelta(years=7975, months=11),
+        )
+        self.assertEqual(
+            NominalDelta.diff(date(9999, 9, 30), date.max),
+            NominalDelta(months=3, days=1),
+        )
+
     def test_diff_datetime(self):
         self.assertEqual(
             NominalDelta.diff(datetime(1970, 1, 30, 13), datetime(1970, 2, 28, 13)),
