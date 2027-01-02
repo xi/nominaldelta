@@ -15,8 +15,11 @@ def date_add(dt, delta):
         month = 12
     day = min(dt.day, calendar.monthrange(year, month)[1])
 
-    tmp = dt.__class__(year, month, day)
-    return dt.__class__.fromordinal(tmp.toordinal() + delta.days)
+    try:
+        tmp = dt.__class__(year, month, day)
+        return dt.__class__.fromordinal(tmp.toordinal() + delta.days)
+    except ValueError as e:
+        raise OverflowError(f'{dt.__class__.__name__} value out of range') from e
 
 
 def dt_add(dt, delta):
