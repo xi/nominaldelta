@@ -34,13 +34,19 @@ def dt_add(dt, delta):
 
 
 def binary_search(a, b, delta):
+    max_months = (date.max.year - a.year) * 12 + date.max.month - a.month
+
+    def fits(factor):
+        step = delta * factor
+        return step.months <= max_months and a + step <= b
+
     upper = 1
-    while a + delta * upper <= b:
+    while fits(upper):
         upper <<= 1
     lower = upper >> 1
     while lower + 1 < upper:
         tmp = (lower + upper) // 2
-        if a + delta * tmp <= b:
+        if fits(tmp):
             lower = tmp
         else:
             upper = tmp
