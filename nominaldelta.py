@@ -33,26 +33,6 @@ def dt_add(dt, delta):
     )
 
 
-def binary_search(a, b, delta):
-    max_months = (date.max.year - a.year) * 12 + date.max.month - a.month
-
-    def fits(factor):
-        step = delta * factor
-        return step.months <= max_months and a + step <= b
-
-    upper = 1
-    while fits(upper):
-        upper <<= 1
-    lower = upper >> 1
-    while lower + 1 < upper:
-        tmp = (lower + upper) // 2
-        if fits(tmp):
-            lower = tmp
-        else:
-            upper = tmp
-    return lower * delta
-
-
 class NominalDelta:
     def __init__(
         self: Self,
@@ -144,7 +124,9 @@ class NominalDelta:
                 return -cls.diff(b, a, allow_months=allow_months)
             delta = cls()
             if allow_months:
-                delta += binary_search(a, b, cls(months=1))
+                delta += cls(months=(b.year - a.year) * 12 + (b.month - a.month))
+                if a + delta > b:
+                    delta -= cls(months=1)
             delta += cls(days=b.toordinal() - (a + delta).toordinal())
             if isinstance(a, datetime) and isinstance(b, datetime):
                 seconds = b.timestamp() - (a + delta).timestamp()
