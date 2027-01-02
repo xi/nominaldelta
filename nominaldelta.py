@@ -1,3 +1,4 @@
+import calendar
 from datetime import date
 from datetime import datetime
 from typing import Self
@@ -12,16 +13,9 @@ def date_add(dt, delta):
     if month == 0:
         year -= 1
         month = 12
+    day = min(dt.day, calendar.monthrange(year, month)[1])
 
-    # clip day to month
-    day = dt.day
-    while day > 0:
-        try:
-            tmp = dt.__class__(year, month, day)
-            break
-        except ValueError:
-            day -= 1
-
+    tmp = dt.__class__(year, month, day)
     return dt.__class__.fromordinal(tmp.toordinal() + delta.days)
 
 
